@@ -74,7 +74,7 @@ local function can_open(bufnr, winid)
     return false
   end
 
-  if vim.b[bufnr].ts_parse_over == true then
+  if vim.b[bufnr].ts_highlight == true then
     return true
   end
 
@@ -230,7 +230,7 @@ M.context_hlslens_force_update = function(bufnr, winid)
   open(bufnr, winid, context, context_lines)
 end
 
-M.context_force_update = function(bufnr, winid, close_all)
+M.context_force_update = function(bufnr, winid)
   bufnr = bufnr or api.nvim_get_current_buf()
   winid = winid or api.nvim_get_current_win()
 
@@ -277,7 +277,7 @@ M.update_virt = throttle(function()
   local bufnr = api.nvim_get_current_buf()
   local winid = api.nvim_get_current_win()
   local mode = vim.fn.mode()
-  if mode == "i" then
+  if mode == 'i' then
     return
   end
   if not can_open(bufnr, winid) then
